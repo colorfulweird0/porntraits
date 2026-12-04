@@ -16,9 +16,6 @@ It is a plain static site (HTML/CSS/JS, nothing to install or build), hosted fre
   The first submission sends a one-time activation email to that inbox; click the link in it once.
 - Email links point straight to porntraits.com@gmail.com (Carrd used Cloudflare to hide them).
 
-## Still to do
-The 30 Shop Gallery pictures and the social share image (card.jpg) still need to be added to assets/images/ (see MISSING_FILES.txt).
-
 ## Going live on porntraits.com
 1. Repo **Settings → Pages**: Source "Deploy from a branch", branch `main`, folder `/ (root)`, Save.
 2. Check the preview link above.
