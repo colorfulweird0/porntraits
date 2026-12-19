@@ -7,14 +7,27 @@ It is a plain static site (HTML/CSS/JS, nothing to install or build), hosted fre
 - **Live domain:** https://porntraits.com (after the DNS switch below)
 
 ## What's in here
-- `index.html` — the whole site: page text, layout, styles and scripts, exactly as published on Carrd.
-- `assets/` — images (and videos) the page uses.
+- `index.html` — the whole site (Dec 2026 redesign): text, layout, styles and scripts.
+- `assets/logo-*.png`, `assets/favicon.png` — the Porntraits logo in white and champagne gold.
+- `assets/fonts/` — the site's fonts (Cormorant Garamond and Jost), hosted here so they always load.
+- `assets/gallery/` — Juxtaposition gallery images (photo + painting pairs, shared only with client consent).
+- `assets/images/` — images from the old Carrd version, no longer used by the page.
 - `.nojekyll` — tells GitHub Pages to serve files as-is.
 
-## Changes from the Carrd version
-- Contact / sign-up forms now email each submission to **porntraits.com@gmail.com** through FormSubmit (free, no account).
-  The first submission sends a one-time activation email to that inbox; click the link in it once.
-- Email links point straight to porntraits.com@gmail.com (Carrd used Cloudflare to hide them).
+## How commissions work
+Each canvas size on the site opens its own monday.com order form (Porntraits.com Order Form board), which then
+redirects the client to that size's Stripe payment link. Add-ons are quoted by email and invoiced separately.
+The custom-size form sends no payment and returns the client to porntraits.com to wait for a quote.
+
+## Adding a Juxtaposition pair (only with the client's "Yes" on the order form)
+1. Upload the photo and the finished painting to `assets/gallery/`.
+2. In `index.html`, find `var GALLERY = [` near the bottom and add a line:
+   `{ photo: "assets/gallery/name-photo.jpg", painting: "assets/gallery/name-painting.jpg" },`
+3. If the client chose "hide or crop my face", crop the photo before uploading.
+
+## Changing prices or add-ons
+Search `index.html` for the price (e.g. `$350`) or the add-on name and edit the text.
+If a price changes, also update the Stripe payment link its monday.com form redirects to.
 
 ## Going live on porntraits.com
 1. Repo **Settings → Pages**: Source "Deploy from a branch", branch `main`, folder `/ (root)`, Save.
